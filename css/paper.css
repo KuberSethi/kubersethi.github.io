@@ -23,6 +23,7 @@ html,
 body {
   margin: 0;
   padding: 0;
+  overflow-x: clip;
   background-color: var(--desk);
   background-image:
     radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.18)),
@@ -39,6 +40,7 @@ body {
 .newspaper-stage {
   perspective: 2400px;
   perspective-origin: 50% 45%;
+  overflow-x: clip;
 }
 
 .newspaper-sheet {
@@ -243,8 +245,8 @@ body {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   background: linear-gradient(135deg, #d6d0c2 0%, #beb7a6 48%, #ebe6da 50%, #dfd9cb 100%);
   border-top: 1px solid var(--rule-thin);
   border-left: 1px solid var(--rule-thin);
@@ -254,9 +256,18 @@ body {
   z-index: 15;
 }
 
-.page-corner-fold:hover {
-  width: 56px;
-  height: 56px;
+@media (min-width: 640px) {
+  .page-corner-fold {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (hover: hover) {
+  .page-corner-fold:hover {
+    width: 52px;
+    height: 52px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,6 @@
 import { sortPosts } from 'pliny/utils/contentlayer'
 import { allBlogs, allAuthors } from 'contentlayer/generated'
 import Newspaper from '@/components/Newspaper'
-import projectsData from '@/data/projectsData'
 
 export default function Page() {
   const sortedPosts = sortPosts(allBlogs)
@@ -20,5 +19,5 @@ export default function Page() {
     .map((p) => p.trim())
     .filter(Boolean)
 
-  return <Newspaper posts={sortedPosts} bioParagraphs={bioParagraphs} projects={projectsData} />
+  return <Newspaper posts={sortedPosts} bioParagraphs={bioParagraphs} />
 }
