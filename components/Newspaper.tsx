@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 // import { MDXLayoutRenderer } from 'pliny/mdx-components' // Uncomment when enabling Blog
 import Image from '@/components/Image'
-import SocialIcon from '@/components/social-icons'
 import siteMetadata from '@/data/siteMetadata'
 
 export interface NewspaperPost {
@@ -152,47 +151,34 @@ export default function Newspaper({ posts: _posts, bioParagraphs }: NewspaperPro
     if (state.page === 'front') {
       return (
         <div className="grid grid-cols-1 gap-8 pt-6 md:grid-cols-12 md:gap-0">
-          {/* Primary Column */}
-          <div className="md:col-span-8 md:border-r md:border-[var(--rule-thin)] md:pr-8">
+          {/* Primary Column — Front Page Lead */}
+          <div className="md:col-span-8 md:border-r md:border-[var(--rule-thin)] md:pr-9">
             <section className="pb-4">
               <button
                 type="button"
                 onClick={() => handleNav({ page: 'about', postSlug: null }, 'forward')}
-                className="font-headline block cursor-pointer border-0 bg-transparent p-0 text-left text-3xl leading-tight font-black tracking-tight uppercase hover:underline sm:text-4xl"
+                className="font-headline block cursor-pointer border-0 bg-transparent p-0 text-left text-3xl leading-tight font-black tracking-tight uppercase hover:underline sm:text-5xl"
               >
                 About Me
               </button>
-              <div className="rule-thin mt-2 mb-5" />
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                <Image
-                  src="/static/images/kub.jpg"
-                  alt="Kuber Sethi"
-                  width={500}
-                  height={500}
-                  className="newsprint-photo newsprint-portrait"
-                />
-                <div className="space-y-4 text-[0.98rem] leading-[1.76]">
-                  {bioParagraphs.slice(0, 2).map((p, idx) => (
-                    <p key={idx} className={idx === 0 ? 'drop-cap' : ''}>
-                      {p}
-                    </p>
-                  ))}
-                  <p className="pt-1">
-                    <button
-                      type="button"
-                      onClick={() => handleNav({ page: 'about', postSlug: null }, 'forward')}
-                      className="cursor-pointer border-0 bg-transparent p-0 text-xs font-bold tracking-[0.12em] uppercase underline underline-offset-4"
-                    >
-                      Continue on Page 2 &rarr;
-                    </button>
-                  </p>
-                </div>
-              </div>
+              <div className="rule-thin mt-3 mb-5" />
+              <p className="drop-cap max-w-[44ch] text-lg leading-[1.75] sm:text-xl sm:leading-[1.72]">
+                {bioParagraphs[0]}
+              </p>
+              <p className="mt-6">
+                <button
+                  type="button"
+                  onClick={() => handleNav({ page: 'about', postSlug: null }, 'forward')}
+                  className="cursor-pointer border-0 bg-transparent p-0 text-xs font-bold tracking-[0.14em] uppercase underline underline-offset-4"
+                >
+                  Read full bio on Page 2 &rarr;
+                </button>
+              </p>
             </section>
           </div>
 
           {/* Right Column */}
-          <aside className="space-y-7 border-t border-[var(--rule-heavy)] pt-6 md:col-span-4 md:border-t-0 md:pt-0 md:pl-8">
+          <aside className="space-y-8 border-t border-[var(--rule-heavy)] pt-6 md:col-span-4 md:border-t-0 md:pt-0 md:pl-8">
             {/*
             BLOG SECTION (commented out until ready to publish):
             <section>
@@ -231,25 +217,59 @@ export default function Newspaper({ posts: _posts, bioParagraphs }: NewspaperPro
 
             <section>
               <h2 className="font-headline text-2xl font-black uppercase sm:text-3xl">Links</h2>
-              <div className="rule-thin mt-2 mb-5" />
-              <div className="space-y-4 text-sm">
-                <p>
+              <div className="rule-thin mt-2 mb-4" />
+              <ul className="divide-y divide-[var(--rule-thin)] text-xs font-bold tracking-[0.12em] uppercase">
+                <li className="py-3 first:pt-0">
                   <a
                     href="/Kuber_Sethi_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold tracking-[0.12em] uppercase underline underline-offset-4"
+                    className="block underline-offset-4 hover:underline"
                   >
                     Resume (PDF) &#8599;
                   </a>
-                </p>
-                <div className="flex items-center space-x-5 pt-2">
-                  <SocialIcon kind="facebook" href={siteMetadata.facebook} size={5} />
-                  <SocialIcon kind="instagram" href={siteMetadata.instagram} size={5} />
-                  <SocialIcon kind="github" href={siteMetadata.github} size={5} />
-                  <SocialIcon kind="linkedin" href={siteMetadata.linkedin} size={5} />
-                </div>
-              </div>
+                </li>
+                <li className="py-3">
+                  <a
+                    href={siteMetadata.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block underline-offset-4 hover:underline"
+                  >
+                    GitHub &#8599;
+                  </a>
+                </li>
+                <li className="py-3">
+                  <a
+                    href={siteMetadata.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block underline-offset-4 hover:underline"
+                  >
+                    LinkedIn &#8599;
+                  </a>
+                </li>
+                <li className="py-3">
+                  <a
+                    href={siteMetadata.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block underline-offset-4 hover:underline"
+                  >
+                    Instagram &#8599;
+                  </a>
+                </li>
+                <li className="py-3">
+                  <a
+                    href={siteMetadata.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block underline-offset-4 hover:underline"
+                  >
+                    Facebook &#8599;
+                  </a>
+                </li>
+              </ul>
             </section>
           </aside>
         </div>
@@ -327,52 +347,29 @@ export default function Newspaper({ posts: _posts, bioParagraphs }: NewspaperPro
     }
     */
 
-    // About page
+    // About page — Full newspaper profile article
     return (
-      <section className="pt-6">
+      <article className="pt-6">
         <h1 className="font-headline text-3xl font-black tracking-tight uppercase sm:text-5xl">
           About Me
         </h1>
         <div className="rule-double mt-3 mb-7" />
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-0">
-          <div className="md:col-span-4 md:border-r md:border-[var(--rule-thin)] md:pr-8">
-            <Image
-              src="/static/images/kub.jpg"
-              alt="Kuber Sethi"
-              width={500}
-              height={500}
-              className="newsprint-photo newsprint-portrait"
-            />
-            <div className="mt-5 space-y-3 border-t border-[var(--rule-thin)] pt-4">
-              <p>
-                <a
-                  href="/Kuber_Sethi_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-bold tracking-[0.12em] uppercase underline underline-offset-4"
-                >
-                  Resume (PDF) &#8599;
-                </a>
-              </p>
-              <div className="flex items-center space-x-5 pt-1">
-                <SocialIcon kind="facebook" href={siteMetadata.facebook} size={5} />
-                <SocialIcon kind="instagram" href={siteMetadata.instagram} size={5} />
-                <SocialIcon kind="github" href={siteMetadata.github} size={5} />
-                <SocialIcon kind="linkedin" href={siteMetadata.linkedin} size={5} />
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-5 text-[1.02rem] leading-[1.82] md:col-span-8 md:pl-9">
-            {bioParagraphs.map((paragraph, idx) => (
-              <p key={idx} className={idx === 0 ? 'drop-cap' : ''}>
-                {paragraph}
-              </p>
-            ))}
-          </div>
+        <div className="max-w-[74ch] text-[1.03rem] leading-[1.82] after:clear-both after:block after:content-['']">
+          <Image
+            src="/static/images/kub.jpg"
+            alt="Kuber Sethi"
+            width={500}
+            height={500}
+            className="newsprint-photo newsprint-portrait mb-5 sm:float-left sm:mr-7 sm:mb-4"
+          />
+          {bioParagraphs.map((paragraph, idx) => (
+            <p key={idx} className={`mb-5 last:mb-0 ${idx === 0 ? 'drop-cap' : ''}`}>
+              {paragraph}
+            </p>
+          ))}
         </div>
-      </section>
+      </article>
     )
   }
 
