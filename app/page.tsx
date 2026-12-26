@@ -1,9 +1,24 @@
-import { sortPosts, allCoreContent } from 'pliny/utils/contentlayer'
-import { allBlogs } from 'contentlayer/generated'
-import Main from './Main'
+import { sortPosts } from 'pliny/utils/contentlayer'
+import { allBlogs, allAuthors } from 'contentlayer/generated'
+import Newspaper from '@/components/Newspaper'
+import projectsData from '@/data/projectsData'
 
-export default async function Page() {
+export default function Page() {
   const sortedPosts = sortPosts(allBlogs)
-  const posts = allCoreContent(sortedPosts)
-  return <Main posts={posts} />
+    .filter((post) => !post.draft)
+    .map((post) => ({
+      slug: post.slug,
+      title: post.title,
+      date: post.date,
+      summary: post.summary,
+      bodyCode: post.body.code,
+    }))
+
+  const author = allAuthors.find((a) => a.slug === 'default')
+  const bioParagraphs = (author?.body.raw || '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+
+  return <Newspaper posts={sortedPosts} bioParagraphs={bioParagraphs} projects={projectsData} />
 }

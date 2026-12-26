@@ -1,162 +1,308 @@
 /*
- * Editorial Paper & Broadsheet Design Tokens
- * Inspired by Tufte CSS (edwardtufte/tufte-css) and classic print broadsheets.
- * Kept intentionally lightweight so richer motion/page-flip effects can be layered in later.
+ * Pure Monochrome Old-School Newsprint Stylesheet
+ * Strictly black ink on aged newsprint — zero colors.
  */
 
 :root {
-  --paper-bg: #f5f0e6;
-  --paper-surface: #ece5d8;
-  --paper-surface-hover: #e4dac8;
-  --paper-card: #f9f6ef;
-  --ink-primary: #1c1917;
-  --ink-secondary: #433d37;
-  --ink-muted: #6e655b;
-  --rule-strong: #1c1917;
-  --rule-hairline: #cfc5b4;
-  --rule-subtle: #dfd7c8;
-  --editorial-accent: #8c2d19;
-  --editorial-accent-hover: #6c2010;
-  --paper-grain-opacity: 0.032;
+  --desk: #d9d3c5;
+  --paper: #f3efe6;
+  --paper-back: #e6e0d2;
+  --ink: #111111;
+  --ink-mid: #3a3a3a;
+  --ink-muted: #5c5c5c;
+  --rule-heavy: #111111;
+  --rule-thin: #9a9488;
 }
 
-.dark {
-  --paper-bg: #171513;
-  --paper-surface: #211e1b;
-  --paper-surface-hover: #2b2723;
-  --paper-card: #1d1a17;
-  --ink-primary: #ece5d8;
-  --ink-secondary: #c8bfb1;
-  --ink-muted: #988f82;
-  --rule-strong: #d8cebd;
-  --rule-hairline: #3c3630;
-  --rule-subtle: #2e2a25;
-  --editorial-accent: #d97757;
-  --editorial-accent-hover: #ea9478;
-  --paper-grain-opacity: 0.04;
+* {
+  box-sizing: border-box;
 }
 
-/* Subtle procedural paper grain overlay (zero external network assets) */
-body::before {
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, 'Times New Roman', serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle physical paper grain overlay */
+.paper-grain::after {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 40;
-  opacity: var(--paper-grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+  z-index: 30;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
-/* Broadsheet typographic rules */
-.broadsheet-rule-double {
-  border-top: 2px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule-strong);
-  height: 5px;
+/* Broadsheet outer stage with 3D perspective for physical page turns */
+.newspaper-stage {
+  perspective: 2400px;
+  perspective-origin: 50% 45%;
 }
 
-.broadsheet-rule-heavy {
-  border-top: 2px solid var(--rule-strong);
+.newspaper-sheet {
+  position: relative;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid #bdb7a9;
+  box-shadow:
+    0 2px 0 #e6e1d5,
+    0 4px 0 #c9c3b5,
+    0 6px 0 #e2ddd0,
+    0 18px 40px rgba(0, 0, 0, 0.18);
+  transform-style: preserve-3d;
 }
 
-.broadsheet-rule-thin {
-  border-top: 1px solid var(--rule-hairline);
+/* Classic black double rules */
+.rule-double {
+  border-top: 3px solid var(--rule-heavy);
+  border-bottom: 1px solid var(--rule-heavy);
+  height: 6px;
 }
 
-.broadsheet-kicker {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--editorial-accent);
-  font-weight: 500;
+.rule-heavy {
+  border-top: 2px solid var(--rule-heavy);
 }
 
-.broadsheet-meta {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+.rule-thin {
+  border-top: 1px solid var(--rule-thin);
 }
 
-.broadsheet-headline {
-  font-family: var(--font-display), Georgia, Cambria, serif;
-  color: var(--ink-primary);
+/* Typography */
+.font-masthead {
+  font-family: var(--font-headline), Georgia, 'Times New Roman', serif;
   letter-spacing: -0.02em;
 }
 
-/* Gentle paper-settle page entrance (lightweight & motion-safe) */
-@keyframes paperSettle {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
+.font-headline {
+  font-family: var(--font-headline), Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.015em;
+}
+
+.font-body {
+  font-family: var(--font-body), Georgia, 'Times New Roman', serif;
+}
+
+/* Strictly black & white old-school newsprint photography */
+.newsprint-photo {
+  filter: grayscale(100%) contrast(1.14) brightness(0.98);
+  border: 1px solid var(--ink);
+}
+
+/* Drop cap in pure black ink */
+.drop-cap::first-letter {
+  font-family: var(--font-headline), Georgia, serif;
+  float: left;
+  font-size: 3.4rem;
+  line-height: 0.82;
+  padding-top: 0.18rem;
+  padding-right: 0.45rem;
+  padding-bottom: 0.08rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* ─── Physical 3D Page Turn Overlay ─── */
+.page-turn-leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.page-turn-leaf.turn-forward {
+  animation: turnPageForward 620ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.page-turn-leaf.turn-backward {
+  animation: turnPageBackward 620ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.page-turn-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--paper);
+  overflow: hidden;
+}
+
+.page-turn-front {
+  box-shadow: inset -18px 0 36px rgba(0, 0, 0, 0.1);
+}
+
+.page-turn-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(
+    to right,
+    #d4cec0 0%,
+    var(--paper-back) 18%,
+    #ebe6d9 60%,
+    #dcd6c7 100%
+  );
+  border-right: 1px solid #b5afa1;
+  box-shadow: inset 18px 0 36px rgba(0, 0, 0, 0.16);
+}
+
+/* Moving cast shadow across the revealed underlying page */
+.page-turn-under-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.05) 35%, transparent 70%);
+  animation: underShadowFade 620ms ease-out forwards;
+}
+
+@keyframes turnPageForward {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  45% {
+    box-shadow: -24px 12px 44px rgba(0, 0, 0, 0.26);
+  }
+  100% {
+    transform: rotateY(-180deg);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
 }
 
-.paper-sheet {
-  animation: paperSettle 240ms ease-out both;
+@keyframes turnPageBackward {
+  0% {
+    transform: rotateY(-180deg);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  55% {
+    box-shadow: -24px 12px 44px rgba(0, 0, 0, 0.26);
+  }
+  100% {
+    transform: rotateY(0deg);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes underShadowFade {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Tactile folded page corner in bottom-right */
+.page-corner-fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #dcd6c7 0%, #c8c1b0 48%, #f3efe6 50%, #e7e1d4 100%);
+  border-top: 1px solid var(--rule-thin);
+  border-left: 1px solid var(--rule-thin);
+  box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: width 160ms ease, height 160ms ease;
+  z-index: 15;
+}
+
+.page-corner-fold:hover {
+  width: 52px;
+  height: 52px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .paper-sheet {
-    animation: none;
+  .page-turn-leaf.turn-forward,
+  .page-turn-leaf.turn-backward,
+  .page-turn-under-shadow {
+    animation-duration: 1ms;
   }
 }
 
-/* Subtle print-photo ink treatment that blooms into natural color on hover */
-.editorial-photo {
-  filter: sepia(14%) contrast(1.04) saturate(0.88);
-  transition: filter 350ms ease;
+/* Monochrome prose for MDX blog articles */
+.newspaper-prose p {
+  margin-bottom: 1.15rem;
+  line-height: 1.78;
+  font-size: 1.04rem;
+  color: var(--ink);
 }
 
-.editorial-photo:hover,
-.group:hover .editorial-photo {
-  filter: sepia(0%) contrast(1.02) saturate(1.02);
+.newspaper-prose h2 {
+  font-family: var(--font-headline), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-top: 1.8rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule-thin);
+  padding-bottom: 0.25rem;
+  color: var(--ink);
 }
 
-/* Classic drop cap for opening paragraph of blog dispatches */
-.editorial-prose > p:first-of-type::first-letter {
-  font-family: var(--font-display), Georgia, serif;
-  float: left;
-  font-size: 3.45rem;
-  line-height: 0.84;
-  padding-top: 0.2rem;
-  padding-right: 0.5rem;
-  padding-bottom: 0.1rem;
-  font-weight: 600;
-  color: var(--editorial-accent);
+.newspaper-prose h3 {
+  font-family: var(--font-headline), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
 }
 
-/* Editorial underline link hover */
-.editorial-link {
+.newspaper-prose ul,
+.newspaper-prose ol {
+  margin: 0.8rem 0 1.2rem 1.4rem;
+  line-height: 1.75;
+}
+
+.newspaper-prose ul {
+  list-style-type: disc;
+}
+
+.newspaper-prose ol {
+  list-style-type: decimal;
+}
+
+.newspaper-prose blockquote {
+  border-left: 3px solid var(--ink);
+  padding: 0.5rem 1rem;
+  margin: 1.25rem 0;
+  font-style: italic;
+  color: var(--ink-mid);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.newspaper-prose a {
+  color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--rule-hairline);
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-  transition:
-    color 160ms ease,
-    text-decoration-color 160ms ease;
+  text-underline-offset: 3px;
 }
 
-.editorial-link:hover {
-  color: var(--editorial-accent);
-  text-decoration-color: var(--editorial-accent);
+.newspaper-prose pre {
+  background: #ebe6d9;
+  color: #111111;
+  border: 1px solid var(--rule-thin);
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 1.25rem 0;
 }
 
-/* Print stylesheet so any page or essay prints like an actual broadsheet */
-@media print {
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-  body::before,
-  header nav,
-  .no-print {
-    display: none !important;
-  }
+.newspaper-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.newspaper-prose :not(pre) > code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.1em 0.3em;
 }

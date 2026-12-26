@@ -42,17 +42,13 @@ type SocialIconProps = {
 }
 
 const SocialIcon = ({ kind, href, size = 5 }: SocialIconProps) => {
-  if (
-    !href ||
-    (kind === 'mail' && !/^mailto:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(href))
-  )
-    return null
+  if (!href) return null
 
   const SocialSvg = components[kind]
 
   return (
     <a
-      className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--editorial-accent)]"
+      className="text-[var(--ink)] opacity-80 transition-opacity hover:opacity-100"
       target="_blank"
       rel="noopener noreferrer"
       href={href}
