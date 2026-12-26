@@ -120,6 +120,26 @@ body {
   filter: grayscale(100%) contrast(1.18) brightness(0.97);
   mix-blend-mode: multiply;
   border: 1px solid var(--ink);
+  display: block;
+  object-fit: cover;
+}
+
+.newsprint-portrait {
+  width: 176px;
+  height: 176px;
+  min-width: 176px;
+  min-height: 176px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .newsprint-portrait {
+    width: 208px;
+    height: 208px;
+    min-width: 208px;
+    min-height: 208px;
+  }
 }
 
 /* Drop cap in pure black ink */

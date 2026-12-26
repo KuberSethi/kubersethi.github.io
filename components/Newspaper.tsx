@@ -167,9 +167,9 @@ export default function Newspaper({ posts: _posts, bioParagraphs }: NewspaperPro
                 <Image
                   src="/static/images/kub.jpg"
                   alt="Kuber Sethi"
-                  width={160}
-                  height={160}
-                  className="newsprint-photo h-36 w-36 shrink-0 object-cover sm:h-40 sm:w-40"
+                  width={500}
+                  height={500}
+                  className="newsprint-photo newsprint-portrait"
                 />
                 <div className="space-y-4 text-[0.98rem] leading-[1.76]">
                   {bioParagraphs.slice(0, 2).map((p, idx) => (
@@ -340,9 +340,9 @@ export default function Newspaper({ posts: _posts, bioParagraphs }: NewspaperPro
             <Image
               src="/static/images/kub.jpg"
               alt="Kuber Sethi"
-              width={320}
-              height={320}
-              className="newsprint-photo aspect-square w-full max-w-[240px] object-cover sm:max-w-[260px]"
+              width={500}
+              height={500}
+              className="newsprint-photo newsprint-portrait"
             />
             <div className="mt-5 space-y-3 border-t border-[var(--rule-thin)] pt-4">
               <p>
