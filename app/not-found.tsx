@@ -2,17 +2,18 @@ import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="newspaper-sheet max-w-lg px-8 py-10 text-center">
-        <div className="rule-double mb-6" />
-        <h1 className="font-headline text-4xl font-black uppercase">Page Not Found</h1>
-        <div className="rule-thin my-5" />
-        <Link
-          href="/"
-          className="text-xs font-bold tracking-[0.14em] uppercase underline underline-offset-4"
-        >
-          &larr; Front Page
-        </Link>
+    <div className="flex min-h-screen items-center justify-center px-6">
+      <div className="nous-viewport-frame" aria-hidden="true" />
+      <div className="max-w-lg text-center">
+        <p className="font-ui text-xs text-[var(--nous-muted)] tabular-nums">404 • NOT FOUND</p>
+        <h1 className="font-display mt-3 text-6xl text-[var(--nous-display)] sm:text-7xl">
+          Page Not Found
+        </h1>
+        <div className="mt-8">
+          <Link href="/" className="nous-btn-primary">
+            &larr; Return Home
+          </Link>
+        </div>
       </div>
     </div>
   )

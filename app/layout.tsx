@@ -1,22 +1,27 @@
 import 'css/tailwind.css'
-import { Playfair_Display, Libre_Baskerville } from 'next/font/google'
+import { Oswald, Mona_Sans, IBM_Plex_Mono } from 'next/font/google'
 import siteMetadata from '@/data/siteMetadata'
 import { Metadata } from 'next'
 
-const playfair = Playfair_Display({
+const oswald = Oswald({
   subsets: ['latin'],
-  weight: ['400', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
+  weight: ['300', '400', '500'],
   display: 'swap',
-  variable: '--font-headline',
+  variable: '--font-oswald',
 })
 
-const libreBaskerville = Libre_Baskerville({
+const monaSans = Mona_Sans({
   subsets: ['latin'],
-  weight: ['400', '700'],
-  style: ['normal', 'italic'],
+  weight: ['400', '500', '600'],
   display: 'swap',
-  variable: '--font-body',
+  variable: '--font-mona',
+})
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-mono',
 })
 
 export const metadata: Metadata = {
@@ -35,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const basePath = process.env.BASE_PATH || ''
 
   return (
-    <html lang="en" className={`${playfair.variable} ${libreBaskerville.variable}`}>
+    <html lang="en" className={`${oswald.variable} ${monaSans.variable} ${ibmPlexMono.variable}`}>
       <head>
         <link rel="icon" type="image/svg+xml" href={`${basePath}/icon.svg`} />
       </head>
