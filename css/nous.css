@@ -5,7 +5,42 @@
  * Bayer ordered halftone museum plates, and sharp architectural geometry.
  */
 
+@font-face {
+  font-family: 'Oswald';
+  src: url('/fonts/oswald-var.woff2') format('woff2');
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/fonts/mona-sans-var.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --font-oswald: 'Oswald';
+  --font-mona: 'Mona Sans';
+  --font-mono: 'IBM Plex Mono';
   --nous-blue: #0a2e7a;
   --nous-blue-deep: #081b4b;
   --nous-stage: #f6f8fc;
