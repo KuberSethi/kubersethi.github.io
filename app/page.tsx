@@ -10,6 +10,7 @@ export default function Page() {
       title: post.title,
       date: post.date,
       summary: post.summary,
+      readingTime: post.readingTime?.text || '5 min read',
       bodyCode: post.body.code,
     }))
 

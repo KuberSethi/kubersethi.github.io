@@ -358,22 +358,83 @@ html[data-theme='dark'] .nous-horizon-img {
   background-color: var(--nous-paper);
 }
 
-/* Monochrome/blue prose for future MDX blog posts */
+/* Prussian Cyanotype long-form essay prose */
 .nous-prose p {
-  margin-bottom: 1.2rem;
-  line-height: 1.75;
-  font-size: 1.02rem;
+  margin-bottom: 1.35rem;
+  line-height: 1.84;
+  font-size: 1.06rem;
   color: var(--nous-ink);
 }
 
 .nous-prose h2 {
-  font-family: var(--font-oswald), sans-serif;
+  font-family: var(--font-oswald), 'Arial Narrow', sans-serif;
   font-weight: 300;
   text-transform: uppercase;
-  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
   letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--nous-hairline);
+  color: var(--nous-display);
+}
+
+.nous-prose h3 {
+  font-family: var(--font-oswald), 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.35rem;
   margin-top: 2rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
+  color: var(--nous-display);
+}
+
+.nous-prose .content-header-link {
+  display: none;
+}
+
+.nous-prose blockquote {
+  margin: 1.75rem 0;
+  padding: 1rem 1.35rem;
+  border-left: 2px solid var(--nous-display);
+  background-color: var(--nous-paper);
+}
+
+.nous-prose blockquote p {
+  margin-bottom: 0;
+  font-size: 1.12rem;
+  line-height: 1.65;
+  font-style: italic;
+  color: var(--nous-display);
+}
+
+.nous-prose ol,
+.nous-prose ul {
+  margin: 1.35rem 0 1.6rem 0;
+  padding-left: 1.5rem;
+  color: var(--nous-ink);
+}
+
+.nous-prose ol {
+  list-style-type: decimal;
+}
+
+.nous-prose ul {
+  list-style-type: disc;
+}
+
+.nous-prose li {
+  margin-bottom: 0.9rem;
+  padding-left: 0.35rem;
+  line-height: 1.78;
+  font-size: 1.03rem;
+}
+
+.nous-prose li::marker {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
   color: var(--nous-display);
 }
 
@@ -390,6 +451,13 @@ html[data-theme='dark'] .nous-horizon-img {
   overflow-x: auto;
   font-size: 0.85rem;
   margin: 1.25rem 0;
+}
+
+.nous-prose :not(pre) > code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+  background: var(--nous-paper);
+  padding: 0.12em 0.32em;
 }
 
 @media (prefers-reduced-motion: reduce) {

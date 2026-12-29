@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-// import { MDXLayoutRenderer } from 'pliny/mdx-components' // Uncomment when enabling Blog
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import Image from '@/components/Image'
 import siteMetadata from '@/data/siteMetadata'
 
@@ -10,6 +11,7 @@ export interface BlogPostItem {
   title: string
   date: string
   summary?: string
+  readingTime: string
   bodyCode: string
 }
 
@@ -24,6 +26,18 @@ interface CommandItem {
   section: string
   shortcut?: string
   action: () => void
+}
+
+function formatDate(iso: string): string {
+  const parts = iso.split('T')[0].split('-').map(Number)
+  if (parts.length !== 3) return iso
+  const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]))
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
 }
 
 function CrestMark({ inverted = false }: { inverted?: boolean }) {
@@ -137,7 +151,8 @@ function CircularSeal() {
   )
 }
 
-export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps) {
+export default function NousSite({ posts, bioParagraphs }: NousSiteProps) {
+  const router = useRouter()
   const [pinned, setPinned] = useState(false)
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
   const [cmdOpen, setCmdOpen] = useState(false)
@@ -203,7 +218,17 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
     () => [
       { id: 'top', label: 'Top', section: 'Navigate', action: () => jumpTo('top') },
       { id: 'about', label: 'About Me', section: 'Navigate', action: () => jumpTo('about') },
-      // { id: 'blog', label: 'Blog', section: 'Navigate', action: () => jumpTo('blog') },
+      { id: 'blog', label: 'Blog', section: 'Navigate', action: () => jumpTo('blog') },
+      ...posts.map((post) => ({
+        id: `post-${post.slug}`,
+        label: post.title,
+        section: 'Essay',
+        shortcut: '→',
+        action: () => {
+          setCmdOpen(false)
+          router.push(`/blog/${post.slug}`)
+        },
+      })),
       { id: 'links', label: 'Links & Socials', section: 'Navigate', action: () => jumpTo('links') },
       {
         id: 'resume',
@@ -250,7 +275,7 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
         },
       },
     ],
-    [jumpTo, openExternal, theme, toggleTheme]
+    [jumpTo, openExternal, posts, router, theme, toggleTheme]
   )
 
   const filteredCommands = useMemo(() => {
@@ -271,7 +296,7 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
 
   return (
     <div id="top" className="min-h-screen bg-[var(--nous-stage)] text-[var(--nous-ink)]">
-      {/* Signature Fixed Electric-Cobalt Viewport Frame */}
+      {/* Signature Fixed Prussian Viewport Frame */}
       <div className="nous-viewport-frame" aria-hidden="true" />
 
       {/* 3-Column Architectural Sticky Header */}
@@ -283,11 +308,9 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
               <a href="#about" className="nous-nav-link">
                 About
               </a>
-              {/* Uncomment when enabling Blog:
               <a href="#blog" className="nous-nav-link">
                 Blog
               </a>
-              */}
               <a href="#links" className="nous-nav-link">
                 Links
               </a>
@@ -482,39 +505,51 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
           </div>
         </section>
 
-        {/*
-        BLOG SECTION (commented out until ready to publish):
+        {/* Writing / Blog Section */}
         <section id="blog" className="mx-auto max-w-[1080px] px-6 py-20 sm:px-10 sm:py-28">
-          <p className="font-ui text-xs text-[var(--nous-muted)]">Notes • Writing</p>
-          <h2 className="font-display mt-3 text-[clamp(3rem,7vw,5.5rem)] text-[var(--nous-display)]">
+          <p className="font-ui text-xs text-[var(--nous-muted)]">Writing &bull; Essays</p>
+          <h2 className="font-display mt-3 text-[clamp(3rem,7.5vw,5.6rem)] text-[var(--nous-display)]">
             Blog
           </h2>
+
           <div className="mt-10 border-t border-[var(--nous-hairline)]">
-            {_posts.length === 0 ? (
+            {posts.length === 0 ? (
               <p className="py-8 text-sm text-[var(--nous-muted)]">No posts yet.</p>
             ) : (
-              _posts.map((post) => (
+              posts.map((post) => (
                 <article
                   key={post.slug}
-                  className="border-b border-[var(--nous-hairline)] py-8"
+                  className="grid grid-cols-1 gap-4 border-b border-[var(--nous-hairline)] py-9 md:grid-cols-12 md:items-baseline md:gap-8"
                 >
-                  <h3 className="font-display text-3xl text-[var(--nous-display)] sm:text-4xl">
-                    {post.title}
-                  </h3>
-                  {post.summary && (
-                    <p className="mt-3 max-w-[60ch] text-base text-[var(--nous-ink)]">
-                      {post.summary}
-                    </p>
-                  )}
-                  <div className="nous-prose mt-6 max-w-[64ch]">
-                    <MDXLayoutRenderer code={post.bodyCode} />
+                  <div className="font-ui text-xs text-[var(--nous-muted)] tabular-nums md:col-span-3">
+                    <div>{formatDate(post.date)}</div>
+                    <div className="mt-1 opacity-75">{post.readingTime}</div>
+                  </div>
+                  <div className="md:col-span-9">
+                    <h3 className="font-display text-3xl text-[var(--nous-display)] sm:text-5xl">
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="text-inherit no-underline hover:underline"
+                      >
+                        {post.title}
+                      </Link>
+                    </h3>
+                    {post.summary && (
+                      <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-[var(--nous-ink)]">
+                        {post.summary}
+                      </p>
+                    )}
+                    <div className="mt-6">
+                      <Link href={`/blog/${post.slug}`} className="nous-btn-secondary">
+                        Read Essay &rarr;
+                      </Link>
+                    </div>
                   </div>
                 </article>
               ))
             )}
           </div>
         </section>
-        */}
 
         {/* Orbital Geometry & Links Directory Section */}
         <section
@@ -644,14 +679,21 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
             <button
               type="button"
               onClick={() => jumpTo('about')}
-              className="font-display cursor-pointer border-0 bg-transparent p-0 text-left text-5xl text-[#f4f4fc]"
+              className="font-display cursor-pointer border-0 bg-transparent p-0 text-left text-5xl text-[#f4f6fc]"
             >
               About
             </button>
             <button
               type="button"
+              onClick={() => jumpTo('blog')}
+              className="font-display cursor-pointer border-0 bg-transparent p-0 text-left text-5xl text-[#f4f6fc]"
+            >
+              Blog
+            </button>
+            <button
+              type="button"
               onClick={() => jumpTo('links')}
-              className="font-display cursor-pointer border-0 bg-transparent p-0 text-left text-5xl text-[#f4f4fc]"
+              className="font-display cursor-pointer border-0 bg-transparent p-0 text-left text-5xl text-[#f4f6fc]"
             >
               Links
             </button>
