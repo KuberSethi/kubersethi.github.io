@@ -408,26 +408,31 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
           </div>
         </section>
 
-        {/* Full-Width Electric-Cobalt Halftone Feature Panel (#about) */}
+        {/* Full-Width Prussian Cyanotype Halftone Feature Panel (#about) */}
         <section id="about" className="mx-auto max-w-[1280px] px-3 sm:px-6">
           <div className="nous-cobalt-panel">
-            {/* Ordered Bayer Halftone NYC Skyline & Bridge Horizon dissolving into panel bg */}
+            {/* Art 1: Hubert Robert — Imaginary View of the Grand Gallery of the Louvre in Ruins (1796) */}
             <div className="w-full overflow-hidden bg-[var(--nous-panel-bg)]">
               <Image
-                src="/static/images/nous-horizon.png"
-                alt="Ordered blue halftone engraving of the Brooklyn Bridge, New York City skyline, and geometric orbital arcs"
+                src="/static/images/louvre-horizon.png"
+                alt="Prussian blue ordered halftone of Hubert Robert's Imaginary View of the Grand Gallery of the Louvre in Ruins (1796)"
                 width={1280}
-                height={500}
+                height={520}
                 className="nous-horizon-img"
                 priority
               />
             </div>
 
-            {/* Cobalt Editorial Body */}
+            {/* Prussian Editorial Body */}
             <div className="mx-auto max-w-[1080px] px-6 pt-2 pb-16 sm:px-10 sm:pt-4 sm:pb-24">
-              <p className="font-ui text-xs text-[var(--nous-panel-muted)]">
-                New York City &bull; Profile
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-ui text-xs text-[var(--nous-panel-muted)]">
+                  New York City &bull; Profile
+                </p>
+                <p className="font-ui text-[11px] text-[var(--nous-panel-muted)] opacity-80">
+                  Hubert Robert &mdash; Louvre in Ruins (1796)
+                </p>
+              </div>
               <h2 className="font-display mt-3 text-[clamp(3.2rem,8.5vw,6.8rem)] text-[var(--nous-panel-heading)]">
                 About Me
               </h2>
@@ -559,9 +564,22 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
         </section>
       </main>
 
-      {/* Full-Width Electric Cobalt Footer */}
+      {/* Full-Width Prussian Cyanotype Footer with Ledoux Eye Theater Horizon */}
       <footer className="relative overflow-hidden bg-[var(--nous-panel-bg)] text-[var(--nous-panel-ink)]">
-        <div className="mx-auto max-w-[1160px] px-6 pt-14 pb-12 sm:px-10 sm:pt-20 sm:pb-14">
+        {/* Art 2: Claude-Nicolas Ledoux — Coup d'œil du théâtre de Besançon (1804) */}
+        <div className="mx-auto max-w-[1280px] px-3 sm:px-6">
+          <div className="w-full overflow-hidden bg-[var(--nous-panel-bg)]">
+            <Image
+              src="/static/images/ledoux-horizon.png"
+              alt="Prussian blue ordered halftone of Claude-Nicolas Ledoux's Eye Theater of Besançon (1804)"
+              width={1280}
+              height={500}
+              className="nous-horizon-img"
+            />
+          </div>
+        </div>
+
+        <div className="mx-auto max-w-[1160px] px-6 pt-4 pb-12 sm:px-10 sm:pt-6 sm:pb-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-5">
               <CrestMark inverted />
@@ -590,7 +608,7 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--nous-panel-hairline)] pt-6">
             <p className="font-ui text-[11px] text-[var(--nous-panel-muted)] tabular-nums">
-              &copy; {new Date().getFullYear()} Kuber Sethi
+              &copy; {new Date().getFullYear()} Kuber Sethi &bull; Claude-Nicolas Ledoux (1804)
             </p>
             <button
               type="button"
@@ -603,13 +621,13 @@ export default function NousSite({ posts: _posts, bioParagraphs }: NousSiteProps
         </div>
       </footer>
 
-      {/* Mobile Full-Screen Cobalt Navigation Drawer (authentic Nous mobile nav) */}
+      {/* Mobile Full-Screen Prussian Navigation Drawer */}
       {mobileMenuOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation menu"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0000f2] p-6 text-[#f4f4fc]"
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--nous-panel-bg)] p-6 text-[#f4f6fc]"
         >
           <div className="flex items-center justify-between">
             <CrestMark inverted />
